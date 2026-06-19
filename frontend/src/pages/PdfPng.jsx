@@ -20,13 +20,12 @@ const PdfPng = () => {
   const [previewImage , setPreviewImage] = useState(null);
   const [cropEnabled , setCropEnabled] = useState(false);
   const [crop , setCrop] = useState({
-    unit : "%",
-    x : 10,
-    y : 10,
-    width : 80,
-    height : 80,
-
-  });
+  unit : "%",
+  x : 0,
+  y : 0,
+  width : 100,
+  height : 100,
+});
   useEffect(() => {
   const generatePreview = async () => {
     try {
@@ -110,13 +109,14 @@ const pdf = await pdfjsLib.getDocument({
   }, []);
 
   const handleClear = () => {
-    setNumPages(0);
-    setPageRange("");
-    setSinglePage("1");
-    setPageMode("all");
-    setCropEnabled(false);
-    setPreviewImage(null);
-    setOutputFiles([]);
+  setNumPages(0);
+  setPageRange("");
+  setSinglePage("1");
+  setPageMode("all");
+  setCropEnabled(false);
+  setPreviewImage(null);
+  setCrop({ unit: "%", x: 0, y: 0, width: 100, height: 100 });
+  setOutputFiles([]);
   };
 
   const handleCustomSubmit = async ({ file, setStatusMessage, setLoading, setStatusType }) => {
